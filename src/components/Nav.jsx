@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import Icon from './Icons';
+import ParticleLogo from './ParticleLogo';
 import { nav, megaMenus, brand } from '../data/site';
 import { allProducts } from '../data/products';
 import { posts } from '../data/blog';
@@ -9,18 +10,7 @@ import { posts } from '../data/blog';
 function Logo({ onClick }) {
   return (
     <Link to="/" className="logo" onClick={onClick} aria-label={`${brand.name} home`}>
-      <span className="logo__mark">
-        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
-          <path
-            d="M21 3 3 10.2l7.4 2.9L13.2 21 21 3Z"
-            fill="currentColor"
-            stroke="currentColor"
-            strokeWidth="1.2"
-            strokeLinejoin="round"
-          />
-          <path d="M10.4 13.1 21 3" stroke="rgba(4,20,46,.55)" strokeWidth="1.2" />
-        </svg>
-      </span>
+      <ParticleLogo height={30} count={520} className="logo__mark" title={brand.name} />
       <span className="logo__word">Belqora</span>
     </Link>
   );

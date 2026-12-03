@@ -7,9 +7,16 @@ The official Belqora corporate website — a multi-industry technology ecosystem
 environments, and a 20-category connected business ecosystem.
 
 A persistent WebGL layer (Three.js) renders the "dual-horizon" scene — graded sky, sunset
-horizon, reflective ground plane, a faceted Belqora Core emblem, an ecosystem constellation
-and a parallax dust field — behind the DOM. Every route change triggers a coordinated
-camera warp in WebGL and a tilted horizon wipe in the DOM, so the two read as one move.
+horizon, reflective ground plane, the **Belqora brand mark as a live 3D particle field**,
+an ecosystem constellation and a parallax dust field — behind the DOM. Every route change
+triggers a coordinated camera warp in WebGL and a tilted horizon wipe in the DOM, so the two
+read as one move.
+
+The brand mark itself is built from the supplied artwork: `npm run brand` extracts the mark
+from the brand sheet, keys out the page background, and writes `public/images/brand/mark.png`.
+That single asset is the source of truth for **every** particle rendering — the nav logo, the
+footer logo, the page-transition flash and the 3D mark in the hero. Each is a live particle
+field that scatters away from the cursor and springs back when hovered.
 
 ---
 
@@ -27,6 +34,8 @@ npm run preview  # serve the production build
 ```bash
 npm run audit    # headless (jsdom) render + content audit — 35 checks
 npm run smoke    # headless render of every route — error check
+npm run brand    # re-extract the brand mark from the supplied artwork
+node src/__smoke__/brand.mjs   # verify the brand particle sampling — 16 checks
 ```
 
 Both run without a browser. `audit` asserts the site satisfies the Belvo Ventures Group
@@ -49,8 +58,10 @@ src/
 │   ├── careers.js     teams, roles, benefits, hiring process
 │   └── team.js        leadership, development timeline
 ├── three/
-│   └── SceneCanvas.jsx   the WebGL scene (sky, ground, clouds, emblem, network, dust)
+│   ├── SceneCanvas.jsx   the WebGL scene (sky, ground, clouds, brand mark, network, dust)
+│   └── brandParticles.js samples the brand mark into coloured particle targets
 ├── components/      # nav, mega-menus, search, footer, page transition, cards, UI kit
+│   └── ParticleLogo.jsx  the cursor-reactive brand mark (canvas particle field)
 ├── pages/           # 15 routes
 ├── styles/          # design tokens → site chrome → pages
 └── __smoke__/       # headless verification harness
@@ -76,4 +87,5 @@ brand-integrity items flagged for confirmation, and the development timeline.
 ## Stack
 
 React 18 · Vite 5 · React Router 6 · Framer Motion 11 · Three.js (raw WebGL) ·
-self-hosted Fontsource variable fonts.
+self-hosted Fontsource variable fonts (Plus Jakarta Sans, JetBrains Mono, Caveat) ·
+Poppins for the brand wordmark.

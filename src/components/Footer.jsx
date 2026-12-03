@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Icon from './Icons';
+import ParticleLogo from './ParticleLogo';
 import { brand, footerNav } from '../data/site';
 import { Reveal, Magnetic } from './ui';
 
@@ -30,17 +31,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Link to="/" className="logo logo--footer">
-              <span className="logo__mark">
-                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" aria-hidden="true">
-                  <path
-                    d="M21 3 3 10.2l7.4 2.9L13.2 21 21 3Z"
-                    fill="currentColor"
-                    stroke="currentColor"
-                    strokeWidth="1.2"
-                    strokeLinejoin="round"
-                  />
-                </svg>
-              </span>
+              <ParticleLogo height={34} count={640} className="logo__mark" title={brand.name} />
               <span className="logo__word">Belqora</span>
             </Link>
             <p className="footer__tagline grad-text">{brand.tagline}</p>

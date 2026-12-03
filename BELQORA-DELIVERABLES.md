@@ -157,14 +157,22 @@ Derived directly from the supplied dual-horizon reference artwork, with Belqora 
 - **Palette** — deep-navy ink (`#04142e`), cerulean horizon (`#2f8ad9` → `#7cc2f0`), teal →
   violet → magenta signature gradient (`#6ee7d7 → #e879f9`), warm sunset band (`#ff9a4d`).
 - **Type** — Plus Jakarta Sans (display/UI), JetBrains Mono (eyebrows, labels, data),
-  Caveat (the "More Than Software" script accent).
+  Caveat (the "More Than Software" script accent), Poppins (the Belqora wordmark).
+- **Brand identity** — the supplied Belqora mark is extracted from the brand artwork
+  (`npm run brand`), keyed to a transparent background and used as the single source of
+  truth for every particle rendering: the navigation logo, the footer logo, the
+  page-transition flash and the hero's 3D mark. Each is a live particle field that
+  scatters away from the cursor and springs back when hovered. The wordmark is set in
+  pure white with a dark halo so it holds against both the deep-navy and the cerulean
+  parts of the sky.
 - **Surfaces** — glassmorphic panels with backdrop blur, hairline borders, gradient-sweep
   buttons with a rotating circular arrow.
 - **3D layer** — a persistent WebGL scene (Three.js) behind the DOM: a shader sky grading
   from deep navy to cerulean with a warm sunset horizon, a mirrored reflective ground plane
-  with animated ripples, drifting cloud billboards, a faceted Belqora Core emblem with three
-  orbiting rings and 18 orbiting nodes, a 92-node ecosystem constellation with generated
-  links, and a 1,400-point parallax dust field.
+  with animated ripples, drifting cloud billboards, **the Belqora brand mark rendered as a
+  3,500-particle field** (the sphere that previously occupied this position has been
+  removed), a 92-node ecosystem constellation with generated links, and a 1,400-point
+  parallax dust field.
 - **Motion** — pointer-parallax camera, scroll dolly, and a camera warp on every route
   change. A tilted "dual-horizon wipe" curtain with a bright horizon edge covers the DOM
   during the same transition, so the WebGL move and the DOM move read as one camera take.
@@ -188,4 +196,9 @@ Derived directly from the supplied dual-horizon reference artwork, with Belqora 
 - the third-party non-ownership notice is present;
 - every required page renders with content.
 
-Current status: **35/35 checks pass, 17/17 routes render without error.**
+`node src/__smoke__/brand.mjs` additionally verifies the brand pipeline: the mark is
+extracted with 14,094 opaque particles, every subsampled cloud lands near its target count,
+stays inside the mark's bounding box, keeps its colours in range, and covers **99.5% of
+the mark's width and height** so the silhouette never loses an edge to the lattice.
+
+Current status: **35/35 content checks, 16/16 brand checks, 17/17 routes render without error.**

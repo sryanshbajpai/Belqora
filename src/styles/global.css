@@ -62,6 +62,7 @@
     'Segoe UI', sans-serif;
   --font-mono: 'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, 'SF Mono', monospace;
   --font-script: 'Caveat Variable', 'Caveat', cursive;
+  --font-brand: 'Poppins', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
 
   /* ---- Geometry ---- */
   --r-sm: 10px;

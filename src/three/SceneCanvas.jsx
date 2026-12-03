@@ -8,7 +8,7 @@
  *     (upper-right) down to a warm sunset band at the horizon line
  *   · a mirrored reflective ground plane that catches the sunset
  *   · drifting cloud billboards
- *   · a faceted "Belqora Core" emblem with orbiting rings and node rings
+ *   · the Belqora brand mark itself as a 3D particle field
  *   · a network constellation representing the 101-product ecosystem
  *   · a parallax dust field
  *
@@ -18,6 +18,7 @@
 
 import { useEffect, useRef } from 'react';
 import * as THREE from 'three';
+import { loadBrandParticles, subsample, lift } from './brandParticles';
 
 /* ------------------------------------------------------------------ utils */
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -192,35 +193,35 @@ export const SCENE_MODES = {
   home: {
     sky: { topLeft: '#03142f', topRight: '#2f8ad9', horizon: '#ff9a4d', bottom: '#0a1f4d' },
     sun: '#ffd9a8',
-    emblem: 1.0,
+    mark: 1.0,
     network: 1.0,
     camera: [0, 0.6, 13],
   },
   products: {
     sky: { topLeft: '#04122c', topRight: '#1f6fb8', horizon: '#4fd6e8', bottom: '#081a3f' },
     sun: '#bff3ff',
-    emblem: 0.35,
+    mark: 0.55,
     network: 1.7,
     camera: [0, 0.2, 12],
   },
   ai: {
     sky: { topLeft: '#0a0a2e', topRight: '#5b3fb8', horizon: '#e879f9', bottom: '#120a3a' },
     sun: '#f7c8ff',
-    emblem: 2.1,
+    mark: 1.25,
     network: 0.7,
     camera: [0, 1.2, 11.5],
   },
   portals: {
     sky: { topLeft: '#031c33', topRight: '#2a8fb0', horizon: '#7cc2f0', bottom: '#06203f' },
     sun: '#d8f2ff',
-    emblem: 0.6,
+    mark: 0.72,
     network: 1.3,
     camera: [0, 0.4, 14],
   },
   generic: {
     sky: { topLeft: '#04142e', topRight: '#2b78c4', horizon: '#ff9a4d', bottom: '#0a1f4d' },
     sun: '#ffd9a8',
-    emblem: 0.8,
+    mark: 0.9,
     network: 1.0,
     camera: [0, 0.5, 13],
   },
@@ -346,82 +347,81 @@ export default function SceneCanvas({ pathname }) {
     }
     scene.add(clouds);
 
-    /* --------------------------------------------------------- emblem */
-    const emblem = new THREE.Group();
-    emblem.position.set(3.6, 1.0, -1.5);
+    /* ---------------------------------------------- brand particle mark */
+    /* The Belqora mark itself — sampled from the supplied brand artwork and
+       rendered as a 3D particle field where the sphere used to be.          */
+    const brandMark = {
+      group: new THREE.Group(),
+      points: null,
+      glow: null,
+      base: null,
+      vel: null,
+      count: 0,
+      ready: false,
+    };
+    brandMark.group.position.set(3.9, 1.05, -1.5);
+    scene.add(brandMark.group);
 
-    const coreMat = new THREE.MeshStandardMaterial({
-      color: 0x0e3f78,
-      metalness: 0.55,
-      roughness: 0.18,
-      flatShading: true,
-      emissive: 0x061a38,
-      emissiveIntensity: 1.1,
-    });
-    const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.62, 1), coreMat);
-    emblem.add(core);
+    loadBrandParticles()
+      .then((brand) => {
+        const picked = subsample(brand.points, 4200, brand);
+        const n = picked.length;
+        const S = 3.5;
+        const positions = new Float32Array(n * 3);
+        const colors = new Float32Array(n * 3);
+        const base = new Float32Array(n * 3);
+        const vel = new Float32Array(n * 3);
 
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: 0x5ee7c8,
-      transparent: true,
-      opacity: 0.16,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const inner = new THREE.Mesh(new THREE.IcosahedronGeometry(1.18, 1), innerMat);
-    emblem.add(inner);
+        picked.forEach((p, i) => {
+          const x = (p.u - 0.5) * brand.aspect * S;
+          const y = (0.5 - p.v) * S;
+          const z = (Math.random() - 0.5) * 0.3;
+          positions.set([x, y, z], i * 3);
+          base.set([x, y, z], i * 3);
+          const [r, g, b] = lift(p.r, p.g, p.b, 0.2);
+          colors.set([r, g, b], i * 3);
+        });
 
-    const shellMat = new THREE.MeshBasicMaterial({
-      color: 0x9fd8ff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.16,
-      blending: THREE.AdditiveBlending,
-      depthWrite: false,
-    });
-    const shell = new THREE.Mesh(new THREE.IcosahedronGeometry(2.35, 1), shellMat);
-    emblem.add(shell);
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+        geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
 
-    const rings = [];
-    const ringSpecs = [
-      { r: 2.5, t: 0.013, c: 0x4aa3e6, rx: 0.42, rz: 0.2 },
-      { r: 3.05, t: 0.011, c: 0xe879f9, rx: 1.15, rz: -0.5 },
-      { r: 3.55, t: 0.009, c: 0x5ee7c8, rx: -0.7, rz: 1.1 },
-    ];
-    ringSpecs.forEach((spec, i) => {
-      const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(spec.r, spec.t, 8, 160),
-        new THREE.MeshBasicMaterial({
-          color: spec.c,
-          transparent: true,
-          opacity: 0.5,
-          blending: THREE.AdditiveBlending,
-          depthWrite: false,
-        })
-      );
-      ring.rotation.set(spec.rx, i * 0.6, spec.rz);
-      ring.userData.spin = 0.16 + i * 0.1;
-      rings.push(ring);
-      emblem.add(ring);
-    });
+        const solid = new THREE.Points(
+          geo,
+          new THREE.PointsMaterial({
+            size: 0.072,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.97,
+            depthWrite: false,
+            sizeAttenuation: true,
+          })
+        );
+        const glow = new THREE.Points(
+          geo,
+          new THREE.PointsMaterial({
+            size: 0.2,
+            vertexColors: true,
+            transparent: true,
+            opacity: 0.14,
+            depthWrite: false,
+            sizeAttenuation: true,
+            blending: THREE.AdditiveBlending,
+          })
+        );
 
-    // orbiting nodes on the rings
-    const nodeGeo = new THREE.SphereGeometry(0.085, 12, 12);
-    const nodeMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const nodes = [];
-    for (let i = 0; i < 18; i++) {
-      const n = new THREE.Mesh(nodeGeo, nodeMat.clone());
-      n.material.color.setHSL(0.5 + Math.random() * 0.3, 0.85, 0.68);
-      n.userData = {
-        ring: rings[i % rings.length],
-        angle: (i / 18) * Math.PI * 2,
-        speed: 0.28 + Math.random() * 0.4,
-        lift: (Math.random() - 0.5) * 0.5,
-      };
-      nodes.push(n);
-      emblem.add(n);
-    }
-    scene.add(emblem);
+        brandMark.group.add(glow);
+        brandMark.group.add(solid);
+        brandMark.points = solid;
+        brandMark.glow = glow;
+        brandMark.base = base;
+        brandMark.vel = vel;
+        brandMark.count = n;
+        brandMark.ready = true;
+      })
+      .catch(() => {
+        /* if the brand asset cannot be read the scene simply has no mark */
+      });
 
     /* ------------------------------------------------- network constellation */
     const network = new THREE.Group();
@@ -549,7 +549,7 @@ export default function SceneCanvas({ pathname }) {
     window.addEventListener('resize', onResize);
 
     /* -------------------------------------------------- mode blending */
-    const target = { emblem: 1, network: 1, camY: 0.6, camZ: 13, camX: 0 };
+    const target = { mark: 1, network: 1, camY: 0.6, camZ: 13, camX: 0 };
     const current = { ...target };
     const skyTarget = {
       topLeft: new THREE.Color(),
@@ -566,7 +566,7 @@ export default function SceneCanvas({ pathname }) {
       skyTarget.horizon.set(m.sky.horizon);
       skyTarget.bottom.set(m.sky.bottom);
       skyTarget.sun.set(m.sun);
-      target.emblem = m.emblem;
+      target.mark = m.mark;
       target.network = m.network;
       target.camY = m.camera[1];
       target.camZ = m.camera[2];
@@ -596,6 +596,8 @@ export default function SceneCanvas({ pathname }) {
 
     /* ----------------------------------------------------- render loop */
     const clock = new THREE.Clock();
+    const tmpVec = new THREE.Vector3();
+    const tmpVec2 = new THREE.Vector3();
     let raf = 0;
 
     function frame() {
@@ -605,7 +607,7 @@ export default function SceneCanvas({ pathname }) {
 
       // eased blend toward the current page mode
       const k = 1 - Math.pow(0.0015, dt);
-      current.emblem = lerp(current.emblem, target.emblem, k);
+      current.mark = lerp(current.mark, target.mark, k);
       current.network = lerp(current.network, target.network, k);
       current.camY = lerp(current.camY, target.camY, k);
       current.camZ = lerp(current.camZ, target.camZ, k);
@@ -652,39 +654,73 @@ export default function SceneCanvas({ pathname }) {
       camera.fov = lerp(camera.fov, 46 + scrollNorm * 4 + Math.sin(Math.PI * wt) * 12, 0.12);
       camera.updateProjectionMatrix();
 
-      // emblem motion
-      const eScale = current.emblem;
-      emblem.scale.setScalar(Math.max(eScale, 0.0001));
-      emblem.visible = eScale > 0.02;
-      emblem.position.x = lerp(emblem.position.x, 3.9 + pointer.x * 0.7, 0.04);
-      emblem.position.y = 1.05 + Math.sin(t * 0.55) * 0.22 - pointer.y * 0.3;
-      core.rotation.y = t * 0.14;
-      core.rotation.x = Math.sin(t * 0.22) * 0.22;
-      inner.rotation.y = -t * 0.26;
-      inner.rotation.z = t * 0.12;
-      innerMat.opacity = 0.12 + Math.sin(t * 1.6) * 0.07;
-      shell.rotation.y = t * 0.07;
-      shell.rotation.z = -t * 0.05;
-      shell.scale.setScalar(1 + Math.sin(t * 0.9) * 0.04);
+      // brand mark motion
+      const mScale = current.mark;
+      brandMark.group.scale.setScalar(Math.max(mScale, 0.0001));
+      brandMark.group.visible = mScale > 0.02;
+      brandMark.group.position.x = lerp(
+        brandMark.group.position.x,
+        3.9 + pointer.x * 0.7,
+        0.04
+      );
+      brandMark.group.position.y = 1.05 + Math.sin(t * 0.55) * 0.22 - pointer.y * 0.3;
+      brandMark.group.rotation.y = Math.sin(t * 0.22) * 0.22;
+      brandMark.group.rotation.z = Math.sin(t * 0.16) * 0.07;
 
-      rings.forEach((ring, i) => {
-        ring.rotation.z += ring.userData.spin * dt * (i === 1 ? -1 : 1);
-        ring.rotation.x += ring.userData.spin * dt * 0.4;
-        ring.material.opacity = 0.34 + Math.sin(t * 1.2 + i) * 0.16;
-      });
+      if (brandMark.ready && brandMark.points) {
+        const pos = brandMark.points.geometry.attributes.position;
+        const arr = pos.array;
+        const base = brandMark.base;
+        const vel = brandMark.vel;
+        const n = brandMark.count;
 
-      nodes.forEach((n) => {
-        const ring = n.userData.ring;
-        n.userData.angle += n.userData.speed * dt;
-        const r = ring.geometry.parameters.radius;
-        n.position.set(
-          Math.cos(n.userData.angle) * r,
-          n.userData.lift + Math.sin(n.userData.angle * 1.7) * 0.32,
-          Math.sin(n.userData.angle) * r
-        );
-        n.position.applyEuler(ring.rotation);
-        n.scale.setScalar(0.7 + Math.sin(t * 3 + n.userData.angle) * 0.3);
-      });
+        // project the cursor into the mark's local space so it can push particles
+        let localX = 999;
+        let localY = 999;
+        tmpVec.set(pointer.x, pointer.y, 0.5).unproject(camera);
+        tmpVec.sub(camera.position).normalize();
+        const dz = brandMark.group.position.z - camera.position.z;
+        if (Math.abs(tmpVec.z) > 0.001) {
+          tmpVec.multiplyScalar(dz / tmpVec.z).add(camera.position);
+          tmpVec2.copy(tmpVec);
+          brandMark.group.worldToLocal(tmpVec2);
+          localX = tmpVec2.x;
+          localY = tmpVec2.y;
+        }
+
+        const R = 1.55;
+        const R2 = R * R;
+        for (let i = 0; i < n; i++) {
+          const i3 = i * 3;
+          let ax = (base[i3] - arr[i3]) * 0.06;
+          let ay = (base[i3 + 1] - arr[i3 + 1]) * 0.06;
+          let az = (base[i3 + 2] - arr[i3 + 2]) * 0.06;
+
+          // idle shimmer through the depth of the field
+          az += Math.sin(t * 0.9 + i * 0.13) * 0.0026;
+
+          const dx = arr[i3] - localX;
+          const dy = arr[i3 + 1] - localY;
+          const d2 = dx * dx + dy * dy;
+          if (d2 < R2 && d2 > 0.0001) {
+            const d = Math.sqrt(d2);
+            const f = (1 - d / R) ** 2 * 0.55;
+            ax += (dx / d) * f;
+            ay += (dy / d) * f;
+          }
+
+          vel[i3] = (vel[i3] + ax) * 0.9;
+          vel[i3 + 1] = (vel[i3 + 1] + ay) * 0.9;
+          vel[i3 + 2] = (vel[i3 + 2] + az) * 0.9;
+          arr[i3] += vel[i3];
+          arr[i3 + 1] += vel[i3 + 1];
+          arr[i3 + 2] += vel[i3 + 2];
+        }
+        pos.needsUpdate = true;
+
+        brandMark.points.material.opacity = 0.9 + Math.sin(t * 1.4) * 0.07;
+        brandMark.glow.material.opacity = 0.12 + Math.sin(t * 1.1) * 0.05;
+      }
 
       // network motion
       const nScale = current.network;
