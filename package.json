@@ -1,0 +1,30 @@
+{
+  "name": "belqora",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Belqora — One Ecosystem. Every Industry. Smarter Operations.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "smoke": "esbuild src/__smoke__/routes.jsx --bundle --format=esm --outfile=src/__smoke__/bundle-smoke.mjs --loader:.jsx=jsx --jsx=automatic --external:*.css --define:process.env.NODE_ENV=\\\"development\\\" --log-level=warning && node src/__smoke__/run.mjs",
+    "audit": "esbuild src/__smoke__/pages.jsx --bundle --format=esm --outfile=src/__smoke__/bundle-pages.mjs --loader:.jsx=jsx --jsx=automatic --external:*.css --define:process.env.NODE_ENV=\\\"development\\\" --log-level=warning && node src/__smoke__/audit.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.1.0",
+    "framer-motion": "^11.11.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.3",
+    "esbuild": "^0.21.5",
+    "jsdom": "^31.0.1",
+    "vite": "^5.4.10"
+  }
+}
