@@ -88,42 +88,71 @@ function sample(img) {
 
 /**
  * Subsample the full point cloud down to an approximate target count.
- * Even sampling keeps the mark's silhouette intact.
+ *
+ * The cloud is grouped into a grid of cells laid over the mark's bounding
+ * box and each occupied cell contributes exactly one particle, chosen from
+ * that cell's ink centroid. Unlike a stride lattice this cannot erode the
+ * silhouette — every cell that holds ink keeps a particle, so the mark's
+ * outer edges survive at any density, from the 320-particle transition flash
+ * up to the 4,200-particle mark in the 3D scene.
  */
 export function subsample(points, target, origin = { minX: 0, minY: 0, width: 1, height: 1 }) {
   if (!target || points.length <= target) return points;
 
-  const stride = Math.max(1, Math.round(Math.sqrt(points.length / target)));
-  const edgeX = 1.5 / (origin.width || 1);
-  const edgeY = 1.5 / (origin.height || 1);
+  const bw = Math.max(1, origin.width || 1);
+  const bh = Math.max(1, origin.height || 1);
+  const minX = origin.minX ?? 0;
+  const minY = origin.minY ?? 0;
 
-  const out = [];
-  const seen = new Set();
+  const pick = (cellSize) => {
+    const cols = Math.max(1, Math.ceil(bw / cellSize));
+    const rows = Math.max(1, Math.ceil(bh / cellSize));
+    const cells = new Map();
 
-  const push = (p) => {
-    const k = `${p.px}_${p.py}`;
-    if (seen.has(k)) return;
-    seen.add(k);
-    out.push(p);
+    for (let i = 0; i < points.length; i += 1) {
+      const p = points[i];
+      const cx = Math.min(cols - 1, Math.max(0, Math.floor((p.px - minX) / cellSize)));
+      const cy = Math.min(rows - 1, Math.max(0, Math.floor((p.py - minY) / cellSize)));
+      const key = cy * cols + cx;
+      let cell = cells.get(key);
+      if (!cell) {
+        cell = { members: [], sx: 0, sy: 0 };
+        cells.set(key, cell);
+      }
+      cell.members.push(p);
+      cell.sx += p.u;
+      cell.sy += p.v;
+    }
+
+    const out = [];
+    cells.forEach((cell) => {
+      const cu = cell.sx / cell.members.length;
+      const cv = cell.sy / cell.members.length;
+      let best = cell.members[0];
+      let bestD = Infinity;
+      for (let i = 0; i < cell.members.length; i += 1) {
+        const p = cell.members[i];
+        const d = (p.u - cu) ** 2 + (p.v - cv) ** 2;
+        if (d < bestD) {
+          bestD = d;
+          best = p;
+        }
+      }
+      out.push(best);
+    });
+    return out;
   };
 
-  for (let i = 0; i < points.length; i += 1) {
-    const p = points[i];
-    // lattice aligned to the mark's bounding box, so the silhouette's outer
-    // edges are always represented
-    const dx = (p.px ?? 0) - (origin.minX ?? 0);
-    const dy = (p.py ?? 0) - (origin.minY ?? 0);
-    if (dx % stride === 0 && dy % stride === 0) push(p);
+  // solve for the cell size that yields roughly `target` particles
+  let cellSize = Math.sqrt((bw * bh) / target);
+  let picked = pick(cellSize);
+  for (let i = 0; i < 8 && picked.length !== target; i += 1) {
+    const ratio = Math.sqrt(picked.length / target);
+    cellSize = Math.max(1, cellSize * ratio);
+    picked = pick(cellSize);
   }
 
-  // always keep the outermost pixel ring — the mark's silhouette must not
-  // lose an edge to the subsampling lattice
-  for (let i = 0; i < points.length; i += 1) {
-    const p = points[i];
-    if (p.u <= edgeX || p.u >= 1 - edgeX || p.v <= edgeY || p.v >= 1 - edgeY) push(p);
-  }
-
-  return out.length ? out : points.filter((_, i) => i % stride === 0);
+  return picked;
 }
 
 /** Push a sampled colour toward white — keeps the mark legible over the sky. */

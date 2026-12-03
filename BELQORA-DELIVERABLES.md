@@ -159,12 +159,14 @@ Derived directly from the supplied dual-horizon reference artwork, with Belqora 
 - **Type** — Plus Jakarta Sans (display/UI), JetBrains Mono (eyebrows, labels, data),
   Caveat (the "More Than Software" script accent), Poppins (the Belqora wordmark).
 - **Brand identity** — the supplied Belqora mark is extracted from the brand artwork
-  (`npm run brand`), keyed to a transparent background and used as the single source of
-  truth for every particle rendering: the navigation logo, the footer logo, the
-  page-transition flash and the hero's 3D mark. Each is a live particle field that
-  scatters away from the cursor and springs back when hovered. The wordmark is set in
-  pure white with a dark halo so it holds against both the deep-navy and the cerulean
-  parts of the sky.
+  (`npm run brand`) by solving each pixel's coverage against a fitted model of the navy
+  page background, which preserves the mark's dark-violet accent squares and its
+  anti-aliased edges. The result is the single source of truth for every particle
+  rendering: the navigation logo, the footer logo, the page-transition flash and the
+  hero's 3D mark. Each is a live particle field that scatters away from the cursor and
+  springs back when hovered, and each keeps the mark's true proportions at any size.
+  The wordmark is set in pure white with a dark halo so it holds against both the
+  deep-navy and the cerulean parts of the sky.
 - **Surfaces** — glassmorphic panels with backdrop blur, hairline borders, gradient-sweep
   buttons with a rotating circular arrow.
 - **3D layer** — a persistent WebGL scene (Three.js) behind the DOM: a shader sky grading
@@ -197,8 +199,14 @@ Derived directly from the supplied dual-horizon reference artwork, with Belqora 
 - every required page renders with content.
 
 `node src/__smoke__/brand.mjs` additionally verifies the brand pipeline: the mark is
-extracted with 14,094 opaque particles, every subsampled cloud lands near its target count,
-stays inside the mark's bounding box, keeps its colours in range, and covers **99.5% of
-the mark's width and height** so the silhouette never loses an edge to the lattice.
+extracted with 32,952 opaque particles, every subsampled cloud lands near its target
+count, stays inside the mark's bounding box and keeps its colours in range. A dedicated
+silhouette check runs the sampler at **six densities — 120, 320, 460, 640, 1,800 and
+4,200 particles** — and confirms the mark's outline still covers more than 90% of its
+width and height at every one, so the silhouette never erodes.
 
-Current status: **35/35 content checks, 16/16 brand checks, 17/17 routes render without error.**
+`npm run shots` renders every route in headless Chromium and fails the run if any page
+logs a browser error.
+
+Current status: **35/35 content checks, 22/22 brand checks, 17/17 routes render without
+error, 12/12 routes screenshot without a browser error.**

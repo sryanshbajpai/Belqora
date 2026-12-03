@@ -10,7 +10,7 @@ import { posts } from '../data/blog';
 function Logo({ onClick }) {
   return (
     <Link to="/" className="logo" onClick={onClick} aria-label={`${brand.name} home`}>
-      <ParticleLogo height={30} count={520} className="logo__mark" title={brand.name} />
+      <ParticleLogo height={30} count={460} className="logo__mark" title={brand.name} />
       <span className="logo__word">Belqora</span>
     </Link>
   );

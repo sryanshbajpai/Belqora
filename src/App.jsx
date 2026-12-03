@@ -52,7 +52,7 @@ export default function App() {
       <ScrollProgress />
       <ScrollManager />
       <SceneCanvas pathname={pathname} />
-      <div className="scrim" aria-hidden="true" />
+      <div className={`scrim${pathname === '/' ? '' : ' scrim--page'}`} aria-hidden="true" />
       <Nav />
       <PageTransition>
         <Routes>

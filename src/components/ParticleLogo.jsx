@@ -21,7 +21,7 @@ export default function ParticleLogo({
   const wrapRef = useRef(null);
   const stateRef = useRef(null);
   const [failed, setFailed] = useState(false);
-  const [aspect, setAspect] = useState(1.341);
+  const [aspect, setAspect] = useState(1.368);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -38,7 +38,12 @@ export default function ParticleLogo({
     loadBrandParticles()
       .then((brand) => {
         if (cancelled) return;
-        const picked = subsample(brand.points, count, brand);
+        // the sample size follows the rendered size — a mark drawn at 40px
+        // needs far fewer, chunkier particles than one drawn at 300px,
+        // otherwise the cloud fuses into a solid shape
+        const area = (wrap.clientWidth || height * 1.368) * (wrap.clientHeight || height);
+        const budget = Math.round(area / 11);
+        const picked = subsample(brand.points, Math.max(70, Math.min(count, budget)), brand);
         particles = picked.map((p) => ({
           tx: p.u,
           ty: p.v,
@@ -46,6 +51,10 @@ export default function ParticleLogo({
           y: p.v + (Math.random() - 0.5) * 0.22,
           vx: 0,
           vy: 0,
+          // a permanent, tiny offset so the cloud reads as an organic
+          // particle field rather than a visible grid
+          jx: (Math.random() - 0.5) * 0.02,
+          jy: (Math.random() - 0.5) * 0.02,
           r: p.r,
           g: p.g,
           b: p.b,
@@ -77,7 +86,7 @@ export default function ParticleLogo({
     const ctx = canvas.getContext('2d');
     if (!ctx) return undefined;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const cssW = wrap.clientWidth || height * 1.34;
+    const cssW = wrap.clientWidth || height * 1.368;
     const cssH = wrap.clientHeight || height;
 
     canvas.width = Math.round(cssW * dpr);
@@ -143,16 +152,19 @@ export default function ParticleLogo({
       t += 0.016;
       ctx.clearRect(0, 0, cssW, cssH);
 
-      const unit = cssW / s.brand.aspect;
+      // the mark keeps its own proportions: fit it inside the canvas
+      // without ever squashing it
+      const unitX = Math.min(cssW, cssH * s.brand.aspect);
+      const unitY = unitX / s.brand.aspect;
       const px = s.pointer.x;
       const py = s.pointer.y;
-      const radius = cssW * 0.34;
+      const radius = Math.max(cssW, cssH) * 0.34;
       const radius2 = radius * radius;
 
       s.particles.forEach((p) => {
         // spring back to the true mark position
-        let ax = (p.tx * unit - p.x) * 0.055;
-        let ay = (p.ty * unit - p.y) * 0.055;
+        let ax = (p.tx * unitX - p.x) * 0.055;
+        let ay = (p.ty * unitY - p.y) * 0.055;
 
         // idle drift keeps it alive
         const drift = reduced ? 0 : 0.055;
@@ -178,9 +190,11 @@ export default function ParticleLogo({
         p.y += p.vy;
 
         const [r, g, b] = lift(p.r, p.g, p.b, brightness);
-        const size = Math.max(1, (cssW / 34) * p.size);
+        const size = Math.max(1.15, (unitX / 22) * p.size);
         ctx.fillStyle = cssColor(r, g, b, p.a);
-        ctx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+        ctx.beginPath();
+        ctx.arc(p.x + p.jx * unitX, p.y + p.jy * unitY, size / 2, 0, Math.PI * 2);
+        ctx.fill();
       });
     }
 
@@ -188,12 +202,15 @@ export default function ParticleLogo({
       // static, fully-formed mark
       const s = stateRef.current;
       if (s && s.particles.length) {
-        const unit = cssW / s.brand.aspect;
+        const unitX = Math.min(cssW, cssH * s.brand.aspect);
+        const unitY = unitX / s.brand.aspect;
         s.particles.forEach((p) => {
           const [r, g, b] = lift(p.r, p.g, p.b, brightness);
-          const size = Math.max(1, (cssW / 34) * p.size);
+          const size = Math.max(1.15, (unitX / 22) * p.size);
           ctx.fillStyle = cssColor(r, g, b, p.a);
-          ctx.fillRect(p.tx * unit - size / 2, p.ty * unit - size / 2, size, size);
+          ctx.beginPath();
+          ctx.arc(p.tx * unitX + p.jx * unitX, p.ty * unitY + p.jy * unitY, size / 2, 0, Math.PI * 2);
+          ctx.fill();
         });
       }
     } else {

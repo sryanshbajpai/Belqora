@@ -359,14 +359,14 @@ export default function SceneCanvas({ pathname }) {
       count: 0,
       ready: false,
     };
-    brandMark.group.position.set(3.9, 1.05, -1.5);
+    brandMark.group.position.set(4.0, 1.85, -1.5);
     scene.add(brandMark.group);
 
     loadBrandParticles()
       .then((brand) => {
         const picked = subsample(brand.points, 4200, brand);
         const n = picked.length;
-        const S = 3.5;
+        const S = 2.75;
         const positions = new Float32Array(n * 3);
         const colors = new Float32Array(n * 3);
         const base = new Float32Array(n * 3);
@@ -378,7 +378,7 @@ export default function SceneCanvas({ pathname }) {
           const z = (Math.random() - 0.5) * 0.3;
           positions.set([x, y, z], i * 3);
           base.set([x, y, z], i * 3);
-          const [r, g, b] = lift(p.r, p.g, p.b, 0.2);
+          const [r, g, b] = lift(p.r, p.g, p.b, 0.08);
           colors.set([r, g, b], i * 3);
         });
 
@@ -389,10 +389,10 @@ export default function SceneCanvas({ pathname }) {
         const solid = new THREE.Points(
           geo,
           new THREE.PointsMaterial({
-            size: 0.072,
+            size: 0.062,
             vertexColors: true,
             transparent: true,
-            opacity: 0.97,
+            opacity: 0.95,
             depthWrite: false,
             sizeAttenuation: true,
           })
@@ -400,10 +400,10 @@ export default function SceneCanvas({ pathname }) {
         const glow = new THREE.Points(
           geo,
           new THREE.PointsMaterial({
-            size: 0.2,
+            size: 0.13,
             vertexColors: true,
             transparent: true,
-            opacity: 0.14,
+            opacity: 0.07,
             depthWrite: false,
             sizeAttenuation: true,
             blending: THREE.AdditiveBlending,
@@ -660,12 +660,20 @@ export default function SceneCanvas({ pathname }) {
       brandMark.group.visible = mScale > 0.02;
       brandMark.group.position.x = lerp(
         brandMark.group.position.x,
-        3.9 + pointer.x * 0.7,
+        4.0 + pointer.x * 0.7,
         0.04
       );
-      brandMark.group.position.y = 1.05 + Math.sin(t * 0.55) * 0.22 - pointer.y * 0.3;
-      brandMark.group.rotation.y = Math.sin(t * 0.22) * 0.22;
-      brandMark.group.rotation.z = Math.sin(t * 0.16) * 0.07;
+      brandMark.group.position.y = 1.85 + Math.sin(t * 0.55) * 0.22 - pointer.y * 0.3;
+
+      /* The mark lives on a plane that turns to face the viewer, so it always
+         reads as the Belqora mark instead of a perspective smear. A small
+         residual tilt keeps the field feeling dimensional. */
+      const gx = brandMark.group.position.x;
+      const gz = brandMark.group.position.z;
+      const yaw = Math.atan2(camera.position.x - gx, camera.position.z - gz);
+      brandMark.group.rotation.y = yaw + Math.sin(t * 0.24) * 0.13;
+      brandMark.group.rotation.x = Math.sin(t * 0.19) * 0.05 - pointer.y * 0.04;
+      brandMark.group.rotation.z = Math.sin(t * 0.16) * 0.035;
 
       if (brandMark.ready && brandMark.points) {
         const pos = brandMark.points.geometry.attributes.position;
@@ -688,7 +696,7 @@ export default function SceneCanvas({ pathname }) {
           localY = tmpVec2.y;
         }
 
-        const R = 1.55;
+        const R = 1.35;
         const R2 = R * R;
         for (let i = 0; i < n; i++) {
           const i3 = i * 3;
@@ -719,7 +727,7 @@ export default function SceneCanvas({ pathname }) {
         pos.needsUpdate = true;
 
         brandMark.points.material.opacity = 0.9 + Math.sin(t * 1.4) * 0.07;
-        brandMark.glow.material.opacity = 0.12 + Math.sin(t * 1.1) * 0.05;
+        brandMark.glow.material.opacity = 0.06 + Math.sin(t * 1.1) * 0.025;
       }
 
       // network motion

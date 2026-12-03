@@ -19,6 +19,25 @@
   );
 }
 
+/* Interior pages carry far more copy over the scene, so they get a heavier
+   veil: the horizon stays visible but never competes with the text. */
+.scrim--page {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(2, 9, 22, 0.62) 0%,
+      rgba(2, 9, 22, 0.5) 34%,
+      rgba(2, 9, 22, 0.56) 68%,
+      rgba(2, 9, 22, 0.74) 100%
+    ),
+    radial-gradient(
+      132% 102% at 50% 44%,
+      rgba(3, 14, 33, 0.12) 36%,
+      rgba(3, 14, 33, 0.5) 78%,
+      rgba(2, 9, 22, 0.8) 100%
+    );
+}
+
 .page {
   position: relative;
   z-index: 2;

@@ -35,7 +35,8 @@ npm run preview  # serve the production build
 npm run audit    # headless (jsdom) render + content audit — 35 checks
 npm run smoke    # headless render of every route — error check
 npm run brand    # re-extract the brand mark from the supplied artwork
-node src/__smoke__/brand.mjs   # verify the brand particle sampling — 16 checks
+npm run shots    # headless Chromium screenshots of every route (visual QA)
+node src/__smoke__/brand.mjs   # verify the brand particle sampling — 22 checks
 ```
 
 Both run without a browser. `audit` asserts the site satisfies the Belvo Ventures Group
@@ -60,6 +61,9 @@ src/
 ├── three/
 │   ├── SceneCanvas.jsx   the WebGL scene (sky, ground, clouds, brand mark, network, dust)
 │   └── brandParticles.js samples the brand mark into coloured particle targets
+├── scripts/
+│   ├── extract-brand.mjs extracts the mark from the supplied brand artwork
+│   └── screenshot.mjs    headless-Chromium visual QA
 ├── components/      # nav, mega-menus, search, footer, page transition, cards, UI kit
 │   └── ParticleLogo.jsx  the cursor-reactive brand mark (canvas particle field)
 ├── pages/           # 15 routes
@@ -89,3 +93,7 @@ brand-integrity items flagged for confirmation, and the development timeline.
 React 18 · Vite 5 · React Router 6 · Framer Motion 11 · Three.js (raw WebGL) ·
 self-hosted Fontsource variable fonts (Plus Jakarta Sans, JetBrains Mono, Caveat) ·
 Poppins for the brand wordmark.
+
+`npm run shots` renders the built site in headless Chromium (bundled via
+`@sparticuz/chromium`, no system browser required) and writes screenshots to
+`screenshots/`. It also fails the run if any route logs a browser error.

@@ -47,7 +47,7 @@ const results = [];
 const check = (label, ok, detail = '') => results.push({ label, ok, detail });
 
 check('mark has opaque pixels', points.length > 5000, `${points.length}`);
-check('mark aspect ratio is sane', aspect > 1 && aspect < 1.6, aspect.toFixed(4));
+check('mark aspect ratio is sane', aspect > 1.2 && aspect < 1.5, aspect.toFixed(4));
 
 for (const [target, label] of [
   [460, 'nav logo'],
@@ -62,6 +62,27 @@ for (const [target, label] of [
   check(`${label}: particle count near target (${target})`, Math.abs(picked.length - target) / target < 0.55, `${picked.length}`);
   check(`${label}: all points inside the mark box`, within);
   check(`${label}: lifted colours in range`, colorsValid);
+}
+
+/* the silhouette must survive at every density the site uses — from the
+   transition flash up to the 3D mark in the WebGL scene */
+for (const target of [120, 320, 460, 640, 1800, 4200]) {
+  const cloud = subsample(points, target, origin);
+  let lo = 1;
+  let hi = 0;
+  let vlo = 1;
+  let vhi = 0;
+  cloud.forEach((p) => {
+    lo = Math.min(lo, p.u);
+    hi = Math.max(hi, p.u);
+    vlo = Math.min(vlo, p.v);
+    vhi = Math.max(vhi, p.v);
+  });
+  check(
+    `silhouette holds at ${target} particles`,
+    hi - lo > 0.9 && vhi - vlo > 0.9,
+    `${(hi - lo).toFixed(3)} x ${(vhi - vlo).toFixed(3)}`
+  );
 }
 
 // silhouette check: the sampled cloud must still cover the mark's area
