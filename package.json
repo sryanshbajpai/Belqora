@@ -1,0 +1,36 @@
+{
+  "name": "belqora",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Belqora \u2014 One Ecosystem. Every Industry. Smarter Operations.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0 --port 4173",
+    "smoke": "esbuild src/__smoke__/routes.jsx --bundle --format=esm --outfile=src/__smoke__/bundle-smoke.mjs --loader:.jsx=jsx --jsx=automatic --external:*.css --define:process.env.NODE_ENV=\\\"development\\\" --log-level=warning && node src/__smoke__/run.mjs",
+    "audit": "esbuild src/__smoke__/pages.jsx --bundle --format=esm --outfile=src/__smoke__/bundle-pages.mjs --loader:.jsx=jsx --jsx=automatic --external:*.css --define:process.env.NODE_ENV=\\\"development\\\" --log-level=warning && node src/__smoke__/audit.mjs",
+    "brand": "node scripts/extract-brand.mjs",
+    "shots": "node scripts/screenshot.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/caveat": "^5.1.0",
+    "@fontsource-variable/jetbrains-mono": "^5.1.0",
+    "@fontsource-variable/plus-jakarta-sans": "^5.1.0",
+    "@fontsource/poppins": "^5.3.0",
+    "framer-motion": "^11.11.9",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.27.0",
+    "three": "^0.169.0"
+  },
+  "devDependencies": {
+    "@sparticuz/chromium": "^131.0.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "esbuild": "^0.21.5",
+    "jimp": "^0.22.12",
+    "jsdom": "^31.0.1",
+    "puppeteer-core": "^23.11.1",
+    "vite": "^5.4.10"
+  }
+}
