@@ -64,7 +64,7 @@ export const posts = [
     date: '2026-11-09',
     read: '5 min',
     author: 'Belvo Ventures Group',
-    cover: '/images/blog-ecosystem.jpg',
+    cover: '/images/office/studio-floor.jpg',
     body: [
       'Every mid-market business runs on a patchwork. A clinic management system here, a billing tool there, spreadsheets in between, and a separate login for each. Every handover between them loses context.',
       'We built Belqora to remove the patchwork. Not to replace it with one giant application — nothing that broad survives contact with reality — but to build the shared layer that lets specialised systems behave like one system.',
@@ -100,7 +100,7 @@ export const posts = [
     date: '2026-10-18',
     read: '4 min',
     author: 'Belqora Strategy',
-    cover: '/images/blog-ai.jpg',
+    cover: '/images/office/studio-boardroom.jpg',
     body: [
       'Belqora is not trying to replace the global software landscape. It is trying to sit alongside it.',
       'The Connected Business Ecosystem lists 20 categories — CRM, HRMS, payroll, accounting, expense management, project management, team communication, video meetings, email and calendars, file storage, customer support, sales automation, marketing automation, product analytics, engineering and code hosting, device and access management, recruiting, contracts and e-signature, business intelligence, and knowledge bases — with two reference platforms in each.',

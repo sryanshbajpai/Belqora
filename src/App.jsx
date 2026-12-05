@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from 'react-router-dom';
 import { motion, useScroll, useSpring } from 'framer-motion';
 
 import SceneCanvas from './three/SceneCanvas';
+import DualHorizonBackdrop from './components/DualHorizonBackdrop';
 import Nav from './components/Nav';
 import Footer from './components/Footer';
 import PageTransition from './components/PageTransition';
@@ -51,8 +52,8 @@ export default function App() {
     <>
       <ScrollProgress />
       <ScrollManager />
+      <DualHorizonBackdrop pathname={pathname} />
       <SceneCanvas pathname={pathname} />
-      <div className={`scrim${pathname === '/' ? '' : ' scrim--page'}`} aria-hidden="true" />
       <Nav />
       <PageTransition>
         <Routes>

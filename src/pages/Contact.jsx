@@ -211,6 +211,42 @@ export default function Contact() {
         </div>
       </section>
 
+      {/* ------------------------------------------------- studio preview */}
+      <section className="section section--tight">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Visit us"
+            title="Inside our"
+            accent="Mumbai studio."
+            body="In-person product walkthroughs, partner reviews and craft interviews happen at Resource Workspaces in Mumbai."
+          />
+          <div className="contactstudio">
+            <Reveal className="studiocard-wrap">
+              <div className="studiocard studiocard--static">
+                <img src="/images/office/studio-reception.jpg" alt="Belqora Mumbai Studio Reception at Resource Workspaces" loading="lazy" />
+                <span className="studiocard__scrim" aria-hidden="true" />
+                <span className="studiocard__meta">
+                  <span className="chip">Reception · Mumbai</span>
+                  <span className="studiocard__title">Resource Workspaces Lobby</span>
+                  <span className="studiocard__cap">Check-in lounge for partner visits, demos and candidate conversations.</span>
+                </span>
+              </div>
+            </Reveal>
+            <Reveal delay={0.08} className="studiocard-wrap">
+              <div className="studiocard studiocard--static">
+                <img src="/images/office/studio-boardroom.jpg" alt="Belqora Conference and Strategy Boardroom" loading="lazy" />
+                <span className="studiocard__scrim" aria-hidden="true" />
+                <span className="studiocard__meta">
+                  <span className="chip">Meeting Room</span>
+                  <span className="studiocard__title">Partner & Architecture Boardroom</span>
+                  <span className="studiocard__cap">Dedicated conference space for vertical deep-dives and enterprise briefings.</span>
+                </span>
+              </div>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
       {/* ------------------------------------------------- industries map */}
       <section className="section">
         <div className="shell">

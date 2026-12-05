@@ -7,38 +7,57 @@ import { ProductCard, PortalCard, StatTile } from '../components/cards';
 import { categories, productCount, decorate } from '../data/products';
 import { centralPortal, productPortals, adminPortals } from '../data/portals';
 import { ecosystemCategories } from '../data/ecosystem';
-import { brand, heroCopy, disclosure } from '../data/site';
+import { brand, disclosure } from '../data/site';
+import { publishHeroSlide } from '../data/slideBus';
 
 const SLIDES = [
   {
-    eyebrow: 'Belvo Ventures Group  /  SaaS  /  AI  /  Enterprise',
+    image: '/images/hero-dual-1.jpg',
+    thumb: '/images/hero-horizon.jpg',
+    eyebrow: 'Belvo Ventures Group  /  SaaS  /  AI',
     line1: 'One Ecosystem,',
     line2: 'Every Industry.',
     body:
-      'New platforms. Fresh operating models. Belqora is 101 software products across 12 categories — and it is not just a set of destinations, it is a better version of how you run.',
-    cta: 'Explore the Ecosystem',
+      'New platforms. Fresh perspectives. Belqora isn’t just 101 software products — it’s a smarter way to operate.',
+    cta: 'Explore Ecosystem',
     to: '/ecosystem',
-    featured: { label: 'Healthcare & Clinics', note: 'Oralix · Mednexa · Labora · Pharmiq · Clinova', accent: '#2dd4bf', icon: 'cross' },
+    featured: {
+      label: 'Healthcare & Clinics',
+      to: '/products?c=healthcare',
+      accent: '#2dd4bf',
+    },
   },
   {
+    image: '/images/hero-dual-2.jpg',
+    thumb: '/images/blog-ecosystem.jpg',
     eyebrow: 'Product  /  Platform  /  Portal',
     line1: '101 Products,',
     line2: 'Twelve Verticals.',
     body:
-      'Every product ships with its own identity and its own portal — and inherits one shared layer for identity, data, intelligence and workflow. Depth where it matters. Unity everywhere else.',
-    cta: 'Browse the Catalogue',
+      'Every product ships with its own identity and portal — inheriting one shared core for data, identity and workflow.',
+    cta: 'Browse Catalogue',
     to: '/products',
-    featured: { label: 'Enterprise Business', note: 'Operiq · Humexa · Fintrix · Clientiq · +7', accent: '#22d3ee', icon: 'building' },
+    featured: {
+      label: 'Enterprise Business',
+      to: '/products?c=enterprise-business',
+      accent: '#22d3ee',
+    },
   },
   {
+    image: '/images/hero-dual-3.jpg',
+    thumb: '/images/blog-portal.jpg',
     eyebrow: 'Intelligence  /  Automation  /  Insight',
     line1: 'Smarter Tools,',
     line2: 'Real Outcomes.',
     body:
-      'Belvo Agent, Belvo Writer, Belvo Vision and Belvo Query plug intelligence into every product we build — so operations get better without adding another system to maintain.',
+      'Belvo Agent, Writer, Vision and Query weave intelligence into every workflow without adding another tool to manage.',
     cta: 'See AI & Innovation',
     to: '/ai-innovation',
-    featured: { label: 'AI & Artificial Intelligence', note: 'Cognexa · Aivora · Knowza · Belvo Agent · +8', accent: '#a78bfa', icon: 'brain' },
+    featured: {
+      label: 'AI & Intelligence',
+      to: '/products?c=ai-intelligence',
+      accent: '#a78bfa',
+    },
   },
 ];
 
@@ -47,9 +66,19 @@ export default function Home() {
   const timer = useRef(null);
 
   useEffect(() => {
-    timer.current = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 7200);
+    publishHeroSlide(slide);
+  }, [slide]);
+
+  useEffect(() => {
+    timer.current = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 7600);
     return () => clearInterval(timer.current);
   }, []);
+
+  const goToSlide = (next) => {
+    if (timer.current) clearInterval(timer.current);
+    setSlide(next);
+    timer.current = setInterval(() => setSlide((s) => (s + 1) % SLIDES.length), 7600);
+  };
 
   const s = SLIDES[slide];
 
@@ -57,50 +86,45 @@ export default function Home() {
     <>
       {/* ============================================================ HERO */}
       <section className="hero">
+
         <div className="hero__grid shell">
           <div className="hero__copy">
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide}
-                initial={{ opacity: 0, y: 26, filter: 'blur(8px)' }}
+                initial={{ opacity: 0, y: 22, filter: 'blur(6px)' }}
                 animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -18, filter: 'blur(8px)' }}
-                transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span className="eyebrow hero__eyebrow">{s.eyebrow}</span>
-                <h1 className="display hero__title">
+                <span className="hero__eyebrow">{s.eyebrow}</span>
+                <h1 className="hero__title">
                   <span className="hero__line">{s.line1}</span>
-                  <span className="hero__line grad-text">{s.line2}</span>
+                  <span className="hero__line grad-text--hero">{s.line2}</span>
                 </h1>
-                <p className="lede hero__body">{s.body}</p>
-                <Magnetic className="hero__ctaWrap" strength={0.22}>
-                  <Link to={s.to} className="btn btn--lg hero__cta">
+                <p className="hero__body">{s.body}</p>
+                <Magnetic className="hero__ctaWrap" strength={0.2}>
+                  <Link to={s.to} className="hero__cta">
                     <span>{s.cta}</span>
-                    <span className="btn__icon">
-                      <Icon name="arrowRight" size={17} strokeWidth={2} />
+                    <span className="hero__ctaCircle" aria-hidden="true">
+                      <Icon name="arrowRight" size={16} strokeWidth={2.2} />
                     </span>
                   </Link>
                 </Magnetic>
-                <p className="hero__tagline">
-                  <Icon name="sparkle2" size={15} strokeWidth={1.6} />
-                  <span>
-                    One Ecosystem. Every Industry. <b className="grad-text">Smarter Operations.</b>
-                  </span>
-                </p>
               </motion.div>
             </AnimatePresence>
           </div>
         </div>
 
-        {/* script accent — the reference's "More Than Travel" */}
+        {/* script accent — matching "More Than Travel" */}
         <motion.div
           className="hero__script"
-          initial={{ opacity: 0, x: 30 }}
+          initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 1.1, delay: 0.55, ease: [0.16, 1, 0.3, 1] }}
+          transition={{ duration: 1.0, delay: 0.45, ease: [0.16, 1, 0.3, 1] }}
         >
           <span className="script">More</span>
-          <span className="script grad-text">Than</span>
+          <span className="script">Than</span>
           <span className="script">Software</span>
         </motion.div>
 
@@ -110,41 +134,55 @@ export default function Home() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={slide}
-                className="featurecard glass"
-                initial={{ opacity: 0, x: -26 }}
+                initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
-                exit={{ opacity: 0, x: -18 }}
-                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, x: -14 }}
+                transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
               >
-                <span
-                  className="featurecard__thumb"
-                  style={{ '--accent': s.featured.accent }}
-                >
-                  <Icon name={s.featured.icon} size={22} strokeWidth={1.6} />
-                </span>
-                <span className="featurecard__body">
-                  <span className="featurecard__label">Featured Category</span>
-                  <span className="featurecard__title">{s.featured.label}</span>
-                  <span className="featurecard__note">{s.featured.note}</span>
-                </span>
-                <Link to="/products" className="featurecard__arrow" aria-label="Explore category">
-                  <Icon name="arrowRight" size={17} strokeWidth={2} />
+                <Link to={s.featured.to} className="featurecard">
+                  <img
+                    className="featurecard__img"
+                    src={s.thumb}
+                    alt={s.featured.label}
+                  />
+                  <span className="featurecard__body">
+                    <span className="featurecard__label">Featured Category</span>
+                    <span className="featurecard__title">{s.featured.label}</span>
+                  </span>
+                  <span className="featurecard__arrow" aria-hidden="true">
+                    <Icon name="arrowRight" size={15} strokeWidth={1.9} />
+                  </span>
                 </Link>
               </motion.div>
             </AnimatePresence>
 
             <div className="pager">
-              {SLIDES.map((_, i) => (
+              <button
+                type="button"
+                className="pager__num is-active"
+                onClick={() => goToSlide(0)}
+                aria-label="Current slide"
+              >
+                {String(slide + 1).padStart(2, '0')}
+              </button>
+              <span className="pager__arrows">
                 <button
-                  key={i}
                   type="button"
-                  className={`pager__num ${i === slide ? 'is-active' : ''}`}
-                  onClick={() => setSlide(i)}
-                  aria-label={`Go to slide ${i + 1}`}
+                  className="pager__arrowBtn"
+                  onClick={() => goToSlide((slide - 1 + SLIDES.length) % SLIDES.length)}
+                  aria-label="Previous slide"
                 >
-                  {String(i + 1).padStart(2, '0')}
+                  <Icon name="chevronLeft" size={12} strokeWidth={2.2} />
                 </button>
-              ))}
+                <button
+                  type="button"
+                  className="pager__arrowBtn"
+                  onClick={() => goToSlide((slide + 1) % SLIDES.length)}
+                  aria-label="Next slide"
+                >
+                  <Icon name="chevronRight" size={12} strokeWidth={2.2} />
+                </button>
+              </span>
               <span className="pager__track">
                 <motion.span
                   className="pager__fill"
@@ -152,22 +190,28 @@ export default function Home() {
                   transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
                 />
               </span>
-              <span className="pager__total">{String(SLIDES.length).padStart(2, '0')}</span>
+              <button
+                type="button"
+                className="pager__total"
+                onClick={() => goToSlide(SLIDES.length - 1)}
+                aria-label={`Go to slide ${SLIDES.length}`}
+              >
+                {String(SLIDES.length).padStart(2, '0')}
+              </button>
             </div>
           </div>
 
           <div className="hero__footRight">
             <div className="herostats">
               {[
-                { icon: 'cube', value: '101+', label: 'Products', sub: 'across 12 categories' },
-                { icon: 'layers', value: '26', label: 'Portals', sub: 'conceptual environments' },
-                { icon: 'leaf', value: 'Carbon', label: 'Neutral Ops', sub: 'a cleaner default' },
-              ].map((st, i) => (
+                { icon: 'globe', value: '101+', label: 'Products' },
+                { icon: 'layers', value: '26+', label: 'Portals' },
+                { icon: 'leaf', value: 'Carbon', label: 'Neutral Ops' },
+              ].map((st) => (
                 <div className="herostat" key={st.label}>
-                  <Icon name={st.icon} size={19} strokeWidth={1.5} />
+                  <Icon name={st.icon} size={18} strokeWidth={1.5} />
                   <span className="herostat__value">{st.value}</span>
                   <span className="herostat__label">{st.label}</span>
-                  <span className="herostat__sub">{st.sub}</span>
                 </div>
               ))}
             </div>
@@ -177,8 +221,8 @@ export default function Home() {
               <span className="scrolldown__track">
                 <motion.span
                   className="scrolldown__dot"
-                  animate={{ y: [0, 16, 0], opacity: [0, 1, 0] }}
-                  transition={{ duration: 2.1, repeat: Infinity, ease: 'easeInOut' }}
+                  animate={{ y: [0, 8, 0], opacity: [0.45, 1, 0.45] }}
+                  transition={{ duration: 1.9, repeat: Infinity, ease: 'easeInOut' }}
                 />
               </span>
             </a>
@@ -187,7 +231,7 @@ export default function Home() {
       </section>
 
       {/* ======================================================= MARQUEE */}
-      <Marquee items={categories.map((c) => c.title)} speed={52} />
+      <Marquee items={[brand.tagline, ...categories.map((c) => c.title)]} speed={52} />
 
       {/* =================================================== ECOSYSTEM GLANCE */}
       <section className="section" id="ecosystem-glance">

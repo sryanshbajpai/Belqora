@@ -46,12 +46,11 @@
 
   /* ---- Signature gradient (the "Bigger World" rule) ---- */
   --grad-signature: linear-gradient(
-    98deg,
-    #6ee7d7 0%,
-    #67c6f2 32%,
-    #7fa8fb 54%,
-    #a78bfa 76%,
-    #e879f9 100%
+    96deg,
+    #6ef3e8 0%,
+    #7ad7ff 34%,
+    #a5a6ff 66%,
+    #f09eff 100%
   );
   --grad-sunset: linear-gradient(98deg, #ffb877 0%, #ff9a4d 38%, #f472b6 74%, #a78bfa 100%);
   --grad-sky: linear-gradient(168deg, #062b57 0%, #0e4483 42%, #2f8ad9 78%, #7cc2f0 100%);
@@ -290,6 +289,21 @@ ol {
   -webkit-text-fill-color: transparent;
 }
 
+.grad-text--hero {
+  background: linear-gradient(
+    96deg,
+    #6ef3e8 0%,
+    #7ad7ff 34%,
+    #a5a6ff 66%,
+    #f09eff 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(56, 189, 248, 0.22));
+}
+
 .grad-text--sun {
   background: var(--grad-sunset);
   -webkit-background-clip: text;
@@ -346,15 +360,14 @@ ol {
 
 /* ============================================================ surfaces */
 .glass {
-  /* the dark base keeps glass panels legible over the bright horizon while
-     the gradient above it still catches the light */
   background:
     var(--grad-glass),
-    rgba(4, 16, 38, 0.4);
-  border: 1px solid var(--glass-line);
-  backdrop-filter: blur(22px) saturate(150%);
-  -webkit-backdrop-filter: blur(22px) saturate(150%);
+    rgba(5, 18, 44, 0.44);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(24px) saturate(155%);
+  -webkit-backdrop-filter: blur(24px) saturate(155%);
   border-radius: var(--r-lg);
+  box-shadow: 0 18px 46px -22px rgba(2, 10, 28, 0.65);
 }
 
 .glass--flat {
@@ -367,24 +380,26 @@ ol {
 
 /* ============================================================= buttons */
 .btn {
-  --btn-bg: rgba(255, 255, 255, 0.08);
+  --btn-bg: rgba(255, 255, 255, 0.13);
   --btn-fg: #fff;
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.9rem;
-  padding: 0.72rem 0.72rem 0.72rem 1.4rem;
+  padding: 0.56rem 0.56rem 0.56rem 1.35rem;
   border-radius: var(--r-pill);
-  border: 1px solid var(--glass-line);
+  border: 1px solid rgba(255, 255, 255, 0.46);
   background: var(--btn-bg);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
   color: var(--btn-fg);
-  font-size: 0.875rem;
+  font-size: 0.86rem;
   font-weight: 600;
   letter-spacing: -0.01em;
   overflow: hidden;
   isolation: isolate;
   transition: border-color 0.4s var(--ease-out), transform 0.4s var(--ease-out),
-    box-shadow 0.4s var(--ease-out);
+    box-shadow 0.4s var(--ease-out), background 0.4s var(--ease-out);
   white-space: nowrap;
 }
 
@@ -540,57 +555,52 @@ ol {
 /* =========================================================== page head */
 .pagehead {
   position: relative;
-  padding-top: calc(var(--nav-h) + clamp(56px, 8vw, 116px));
-  padding-bottom: clamp(40px, 5vw, 72px);
+  padding-top: calc(var(--nav-h) + clamp(54px, 7.5vw, 108px));
+  padding-bottom: clamp(42px, 5vw, 72px);
   overflow: hidden;
 }
 
 .pagehead__inner {
   position: relative;
   z-index: 2;
-  max-width: 900px;
 }
 
 .pagehead__title {
-  margin-top: 0.6rem;
+  margin-top: 0.85rem;
+  max-width: 16ch;
+  font-weight: 800;
+  text-shadow: 0 10px 32px rgba(2, 12, 36, 0.45);
 }
 
 .pagehead__body {
-  margin-top: 1.3rem;
+  margin-top: 1.25rem;
+  max-width: 52ch;
+  color: rgba(242, 248, 255, 0.9);
+  text-shadow: 0 2px 16px rgba(2, 12, 36, 0.65);
 }
 
 .pagehead__glow {
-  position: absolute;
-  width: 68vw;
-  height: 68vw;
-  max-width: 1000px;
-  max-height: 1000px;
-  right: -22vw;
-  top: -42vw;
-  border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgba(46, 130, 220, 0.5) 0%,
-    rgba(120, 90, 240, 0.24) 38%,
-    transparent 68%
-  );
-  filter: blur(30px);
-  pointer-events: none;
-  z-index: 0;
+  display: none;
 }
 
 .breadcrumb {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  padding: 6px 14px;
+  border-radius: var(--r-pill);
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   font-family: var(--font-mono);
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-ghost);
+  color: rgba(240, 248, 255, 0.82);
 }
 .breadcrumb a:hover {
-  color: var(--sky-200);
+  color: #ffffff;
 }
 
 /* ========================================================== dividers */

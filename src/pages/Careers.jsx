@@ -3,12 +3,13 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import Icon from '../components/Icons';
 import { Reveal, SectionHead, IconBadge } from '../components/ui';
-import { departments, roles, benefits, values, hiringProcess } from '../data/careers';
+import { departments, roles, benefits, values, hiringProcess, studioSpaces } from '../data/careers';
 import { brand } from '../data/site';
 
 export default function Careers() {
   const [dept, setDept] = useState('All');
   const [openRole, setOpenRole] = useState(null);
+  const [activePhoto, setActivePhoto] = useState(null);
 
   const list = dept === 'All' ? roles : roles.filter((r) => r.dept === dept);
 
@@ -88,6 +89,81 @@ export default function Careers() {
           </div>
         </div>
       </section>
+
+      {/* ---------------------------------------------------- studio space */}
+      <section className="section section--tight">
+        <div className="shell">
+          <SectionHead
+            eyebrow="Mumbai studio"
+            title="Inside our"
+            accent="workspace."
+            body="Our engineering and product teams build out of Resource Workspaces in Mumbai — open collaboration bays, glass meeting pods, and quiet focus cabins."
+          />
+          <div className="studiogrid">
+            {studioSpaces.map((sp, i) => (
+              <Reveal
+                key={sp.src}
+                delay={i * 0.05}
+                className={sp.wide ? 'studiocard-wrap studiocard-wrap--wide' : 'studiocard-wrap'}
+              >
+                <button
+                  type="button"
+                  className="studiocard"
+                  onClick={() => setActivePhoto(sp)}
+                  aria-label={`View ${sp.title}`}
+                >
+                  <img src={sp.src} alt={sp.title} loading="lazy" />
+                  <span className="studiocard__scrim" aria-hidden="true" />
+                  <span className="studiocard__meta">
+                    <span className="chip">{sp.tag}</span>
+                    <span className="studiocard__title">{sp.title}</span>
+                    <span className="studiocard__cap">{sp.caption}</span>
+                  </span>
+                </button>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <AnimatePresence>
+        {activePhoto && (
+          <motion.div
+            className="studiolightbox"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActivePhoto(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={activePhoto.title}
+          >
+            <motion.div
+              className="studiolightbox__panel glass"
+              initial={{ scale: 0.94, y: 14 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96, y: 8 }}
+              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="icon-btn studiolightbox__close"
+                onClick={() => setActivePhoto(null)}
+                aria-label="Close preview"
+              >
+                <Icon name="close" size={18} />
+              </button>
+              <img src={activePhoto.src} alt={activePhoto.title} className="studiolightbox__img" />
+              <div className="studiolightbox__info">
+                <span className="chip">{activePhoto.tag}</span>
+                <h3 className="h3" style={{ marginTop: 8 }}>{activePhoto.title}</h3>
+                <p className="small" style={{ marginTop: 4 }}>{activePhoto.caption}</p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ----------------------------------------------------------- roles */}
       <section className="section">

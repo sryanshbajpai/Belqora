@@ -10,7 +10,7 @@ import { posts } from '../data/blog';
 function Logo({ onClick }) {
   return (
     <Link to="/" className="logo" onClick={onClick} aria-label={`${brand.name} home`}>
-      <ParticleLogo height={30} count={460} className="logo__mark" title={brand.name} />
+      <ParticleLogo height={30} count={520} className="logo__mark" title={brand.name} brightness={0.28} />
       <span className="logo__word">Belqora</span>
     </Link>
   );
@@ -124,11 +124,9 @@ export default function Nav() {
             >
               <Icon name="search" size={19} />
             </button>
-            <Link to="/contact" className="btn btn--sm nav__cta">
+            <Link to="/contact" className="nav__cta">
               <span>Contact Us</span>
-              <span className="btn__icon">
-                <Icon name="arrowRight" size={15} strokeWidth={2} />
-              </span>
+              <Icon name="arrowRight" size={15} strokeWidth={1.8} />
             </Link>
             <button
               type="button"

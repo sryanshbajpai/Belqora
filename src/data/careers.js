@@ -177,3 +177,44 @@ export const hiringProcess = [
   { step: 'Team conversations', body: 'Meet the people you would work with, and ask them the hard questions.' },
   { step: 'Offer', body: 'A clear package, a clear level, and a written plan for your first ninety days.' },
 ];
+
+export const studioSpaces = [
+  {
+    src: '/images/office/studio-floor.jpg',
+    title: 'Engineering & Product Floor',
+    tag: 'Open Studio',
+    caption: 'Sunlit workstations and dedicated team bays where the core platform and verticals are built.',
+    wide: true,
+  },
+  {
+    src: '/images/office/studio-boardroom.jpg',
+    title: 'Strategy & Architecture Room',
+    tag: 'Boardroom',
+    caption: 'Architecture reviews, vertical deep-dives and partner walkthroughs.',
+    wide: true,
+  },
+  {
+    src: '/images/office/studio-pod.jpg',
+    title: 'Collaboration Pod',
+    tag: 'Team Room',
+    caption: 'Glass-walled room for sprint planning, pair reviews and craft interviews.',
+  },
+  {
+    src: '/images/office/studio-cabin.jpg',
+    title: 'Focus Cabins',
+    tag: 'Deep Work',
+    caption: 'Quiet acoustic cabins for uninterrupted engineering and product design.',
+  },
+  {
+    src: '/images/office/studio-cafe.jpg',
+    title: 'Workstations & Coffee Bar',
+    tag: 'Studio Bar',
+    caption: 'Quick standups, espresso breaks and informal product demos.',
+  },
+  {
+    src: '/images/office/studio-lounge.jpg',
+    title: 'Lounge & Pantry',
+    tag: 'Breakout',
+    caption: 'Relaxed seating and shared pantry space between build sessions.',
+  },
+];

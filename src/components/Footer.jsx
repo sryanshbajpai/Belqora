@@ -31,7 +31,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <Link to="/" className="logo logo--footer">
-              <ParticleLogo height={34} count={640} className="logo__mark" title={brand.name} />
+              <ParticleLogo height={34} count={640} className="logo__mark" title={brand.name} brightness={0.28} />
               <span className="logo__word">Belqora</span>
             </Link>
             <p className="footer__tagline grad-text">{brand.tagline}</p>

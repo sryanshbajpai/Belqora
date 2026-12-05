@@ -16,6 +16,7 @@ export default function ParticleLogo({
   className = '',
   title = 'Belqora',
   brightness = 0.26,
+  tint = null,
 }) {
   const canvasRef = useRef(null);
   const wrapRef = useRef(null);
@@ -158,39 +159,47 @@ export default function ParticleLogo({
       const unitY = unitX / s.brand.aspect;
       const px = s.pointer.x;
       const py = s.pointer.y;
-      const radius = Math.max(cssW, cssH) * 0.34;
+      const radius = Math.max(cssW, cssH) * 0.45;
       const radius2 = radius * radius;
 
       s.particles.forEach((p) => {
         // spring back to the true mark position
-        let ax = (p.tx * unitX - p.x) * 0.055;
-        let ay = (p.ty * unitY - p.y) * 0.055;
+        let ax = (p.tx * unitX - p.x) * 0.065;
+        let ay = (p.ty * unitY - p.y) * 0.065;
 
         // idle drift keeps it alive
         const drift = reduced ? 0 : 0.055;
         ax += Math.sin(t * p.speed + p.phase) * drift;
         ay += Math.cos(t * p.speed * 0.83 + p.phase) * drift;
 
-        // cursor repulsion
+        // cursor repulsion + swirl
+        let heat = 0;
         if (s.pointer.active) {
           const dx = p.x - px;
           const dy = p.y - py;
           const d2 = dx * dx + dy * dy;
           if (d2 < radius2 && d2 > 0.01) {
             const d = Math.sqrt(d2);
-            const f = (1 - d / radius) ** 2 * 1.45;
-            ax += (dx / d) * f;
-            ay += (dy / d) * f;
+            const falloff = (1 - d / radius) ** 2;
+            heat = falloff;
+            const f = falloff * 2.15;
+            const nx = dx / d;
+            const ny = dy / d;
+            ax += (nx - ny * 0.45) * f;
+            ay += (ny + nx * 0.45) * f;
           }
         }
 
-        p.vx = (p.vx + ax) * 0.86;
-        p.vy = (p.vy + ay) * 0.86;
+        p.vx = (p.vx + ax) * 0.85;
+        p.vy = (p.vy + ay) * 0.85;
         p.x += p.vx;
         p.y += p.vy;
 
-        const [r, g, b] = lift(p.r, p.g, p.b, brightness);
-        const size = Math.max(1.15, (unitX / 22) * p.size);
+        const baseRgb = tint === 'white' ? [1, 1, 1] : lift(p.r, p.g, p.b, brightness);
+        const r = baseRgb[0] + (0.65 - baseRgb[0]) * heat * 0.8;
+        const g = baseRgb[1] + (0.96 - baseRgb[1]) * heat * 0.8;
+        const b = baseRgb[2] + (1.0 - baseRgb[2]) * heat * 0.8;
+        const size = Math.max(1.2, (unitX / 21) * p.size * (1 + heat * 0.5));
         ctx.fillStyle = cssColor(r, g, b, p.a);
         ctx.beginPath();
         ctx.arc(p.x + p.jx * unitX, p.y + p.jy * unitY, size / 2, 0, Math.PI * 2);
@@ -205,7 +214,7 @@ export default function ParticleLogo({
         const unitX = Math.min(cssW, cssH * s.brand.aspect);
         const unitY = unitX / s.brand.aspect;
         s.particles.forEach((p) => {
-          const [r, g, b] = lift(p.r, p.g, p.b, brightness);
+          const [r, g, b] = tint === 'white' ? [255, 255, 255] : lift(p.r, p.g, p.b, brightness);
           const size = Math.max(1.15, (unitX / 22) * p.size);
           ctx.fillStyle = cssColor(r, g, b, p.a);
           ctx.beginPath();
@@ -224,7 +233,7 @@ export default function ParticleLogo({
       canvas.removeEventListener('pointerenter', onPointerEnter);
       canvas.removeEventListener('pointerleave', onPointerLeave);
     };
-  }, [height, failed, brightness, aspect]);
+  }, [height, failed, brightness, aspect, tint]);
 
   return (
     <span
