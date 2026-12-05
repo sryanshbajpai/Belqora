@@ -10,8 +10,39 @@ export default function Careers() {
   const [dept, setDept] = useState('All');
   const [openRole, setOpenRole] = useState(null);
   const [activePhoto, setActivePhoto] = useState(null);
+  const [appSent, setAppSent] = useState(false);
+  const [app, setApp] = useState({
+    name: '',
+    email: '',
+    phone: '',
+    role: roles[0]?.title || 'General Application',
+    portfolio: '',
+    note: '',
+  });
 
-  const list = dept === 'All' ? roles : roles.filter((r) => r.dept === dept);
+  const internshipCount = roles.filter((r) => r.type === 'Internship').length;
+  const fullTimeCount = roles.filter((r) => r.type !== 'Internship').length;
+
+  const list =
+    dept === 'All'
+      ? roles
+      : dept === 'Internships'
+        ? roles.filter((r) => r.type === 'Internship')
+        : roles.filter((r) => r.dept === dept);
+
+  const applyForRole = (roleTitle) => {
+    setApp((prev) => ({ ...prev, role: roleTitle }));
+    setAppSent(false);
+    const el = document.getElementById('apply-form');
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
+  const updateApp = (k) => (e) => setApp((prev) => ({ ...prev, [k]: e.target.value }));
+
+  const submitApp = (e) => {
+    e.preventDefault();
+    setAppSent(true);
+  };
 
   return (
     <>
@@ -35,10 +66,25 @@ export default function Careers() {
             One ecosystem is a big thing to build, and it is built by people who care about the
             details. We hire small teams, give them real ownership, and publish what is real.
           </p>
-          <div style={{ display: 'flex', gap: 10, marginTop: 24, flexWrap: 'wrap' }}>
-            <span className="chip chip--dot chip--live">{roles.length} open roles</span>
+          <div style={{ display: 'flex', gap: 10, marginTop: 24, flexWrap: 'wrap', alignItems: 'center' }}>
+            <span className="chip chip--dot chip--live">{fullTimeCount} full-time roles</span>
+            <span className="chip chip--dot chip--dev">{internshipCount} internships</span>
             <span className="chip">{departments.length} teams</span>
             <span className="chip">Mumbai · Remote (India)</span>
+          </div>
+          <div style={{ display: 'flex', gap: 12, marginTop: 26, flexWrap: 'wrap' }}>
+            <a href="#open-roles" className="btn btn--solid">
+              <span>Explore openings</span>
+              <span className="btn__icon">
+                <Icon name="arrowRight" size={16} strokeWidth={2} />
+              </span>
+            </a>
+            <a href="#apply-form" className="btn">
+              <span>Apply / Career enquiry</span>
+              <span className="btn__icon">
+                <Icon name="arrowRight" size={16} strokeWidth={2} />
+              </span>
+            </a>
           </div>
         </div>
       </section>
@@ -166,13 +212,13 @@ export default function Careers() {
       </AnimatePresence>
 
       {/* ----------------------------------------------------------- roles */}
-      <section className="section">
+      <section className="section" id="open-roles">
         <div className="shell">
           <SectionHead
-            eyebrow="Open roles"
+            eyebrow="Opportunities & internships"
             title="Find your place"
             accent="in the stack."
-            body="Every role is a craft interview, a paid practical, and a clear first ninety days. No take-home marathons."
+            body="Full-time engineering, design and AI roles alongside hands-on internships. Every opportunity includes a craft conversation and a clear ninety-day path."
           />
 
           <div className="filterbar">
@@ -182,7 +228,14 @@ export default function Careers() {
                 className={`fchip ${dept === 'All' ? 'is-active' : ''}`}
                 onClick={() => setDept('All')}
               >
-                All teams<span className="fchip__count">{roles.length}</span>
+                All opportunities<span className="fchip__count">{roles.length}</span>
+              </button>
+              <button
+                type="button"
+                className={`fchip ${dept === 'Internships' ? 'is-active' : ''}`}
+                onClick={() => setDept('Internships')}
+              >
+                Internships<span className="fchip__count">{internshipCount}</span>
               </button>
               {departments.map((d) => (
                 <button
@@ -213,7 +266,12 @@ export default function Careers() {
                 >
                   <div className="rolecard">
                     <div>
-                      <h3 className="rolecard__title">{r.title}</h3>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
+                        <h3 className="rolecard__title">{r.title}</h3>
+                        <span className={`chip chip--dot ${r.type === 'Internship' ? 'chip--dev' : 'chip--live'}`}>
+                          {r.type}
+                        </span>
+                      </div>
                       <p className="rolecard__summary">{r.summary}</p>
                       <div className="rolecard__tags">
                         {r.skills.map((s) => (
@@ -237,16 +295,17 @@ export default function Careers() {
                                 Belqora ecosystem, shipping work that real businesses depend on.
                                 Level: {r.level}. Engagement: {r.type}.
                               </p>
-                              <Link
-                                to="/contact"
-                                className="btn btn--sm"
+                              <button
+                                type="button"
+                                className="btn btn--sm btn--solid"
                                 style={{ marginTop: 16 }}
+                                onClick={() => applyForRole(r.title)}
                               >
-                                <span>Apply for this role</span>
+                                <span>Apply for this {r.type === 'Internship' ? 'internship' : 'role'}</span>
                                 <span className="btn__icon">
                                   <Icon name="arrowRight" size={15} strokeWidth={2} />
                                 </span>
-                              </Link>
+                              </button>
                             </div>
                           </motion.div>
                         )}
@@ -258,16 +317,29 @@ export default function Careers() {
                         <br />
                         {r.location}
                         <br />
-                        {r.type}
+                        {r.level}
                       </span>
-                      <button
-                        type="button"
-                        className="rolecard__toggle"
-                        onClick={() => setOpenRole(openRole === r.id ? null : r.id)}
-                        aria-expanded={openRole === r.id}
-                      >
-                        <Icon name={openRole === r.id ? 'minus' : 'plus'} size={16} strokeWidth={2} />
-                      </button>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                        <button
+                          type="button"
+                          className="btn btn--sm"
+                          onClick={() => applyForRole(r.title)}
+                        >
+                          <span>Apply</span>
+                          <span className="btn__icon">
+                            <Icon name="arrowRight" size={13} strokeWidth={2} />
+                          </span>
+                        </button>
+                        <button
+                          type="button"
+                          className="rolecard__toggle"
+                          onClick={() => setOpenRole(openRole === r.id ? null : r.id)}
+                          aria-expanded={openRole === r.id}
+                          aria-label={`Details for ${r.title}`}
+                        >
+                          <Icon name={openRole === r.id ? 'minus' : 'plus'} size={16} strokeWidth={2} />
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </motion.div>
@@ -318,31 +390,117 @@ export default function Careers() {
         </div>
       </section>
 
-      <section className="section section--tight">
+      {/* ---------------------------------------------------- application form */}
+      <section className="section section--tight" id="apply-form">
         <div className="shell">
+          <SectionHead
+            eyebrow="Application & career enquiry"
+            title="Apply to build"
+            accent="with Belqora."
+            body={`Submit your profile below or write directly to ${brand.email} with your portfolio, GitHub, or CV.`}
+          />
           <Reveal>
-            <div className="ctaband glass">
-              <div className="ctaband__copy">
-                <span className="eyebrow">Open application</span>
-                <h2 className="h2">
-                  Nothing that fits?
-                  <br />
-                  <span className="grad-text">Write to us anyway.</span>
-                </h2>
-                <p className="small ctaband__disclosure">
-                  We hire ahead of the role list when someone clearly raises the bar. Tell us what
-                  you would build.
-                </p>
+            <form className="form careersform" onSubmit={submitApp}>
+              <AnimatePresence>
+                {appSent && (
+                  <motion.div
+                    className="form__sent"
+                    initial={{ opacity: 0, y: -10 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0 }}
+                  >
+                    <Icon name="check" size={17} strokeWidth={2.2} />
+                    <span>
+                      Application received for <strong>{app.role}</strong>. Thank you,{' '}
+                      {app.name || 'candidate'} — our {brand.parent} talent team reviews every note
+                      and replies from{' '}
+                      <a href={`mailto:${brand.email}`} style={{ textDecoration: 'underline' }}>
+                        {brand.email}
+                      </a>
+                      .
+                    </span>
+                  </motion.div>
+                )}
+              </AnimatePresence>
+
+              <div className="form__row">
+                <div className="field">
+                  <label htmlFor="app-name">Full name</label>
+                  <input
+                    id="app-name"
+                    value={app.name}
+                    onChange={updateApp('name')}
+                    placeholder="Your full name"
+                    required
+                  />
+                </div>
+                <div className="field">
+                  <label htmlFor="app-email">Email address</label>
+                  <input
+                    id="app-email"
+                    type="email"
+                    value={app.email}
+                    onChange={updateApp('email')}
+                    placeholder="you@domain.com"
+                    required
+                  />
+                </div>
               </div>
-              <div className="ctaband__actions">
-                <Link to="/contact" className="btn btn--lg btn--solid">
-                  <span>Send an application</span>
+
+              <div className="form__row">
+                <div className="field">
+                  <label htmlFor="app-role">Role or internship</label>
+                  <select id="app-role" value={app.role} onChange={updateApp('role')}>
+                    {roles.map((r) => (
+                      <option key={r.id} value={r.title}>
+                        {r.title} ({r.type})
+                      </option>
+                    ))}
+                    <option value="Open / General Application">Open / General Application</option>
+                  </select>
+                </div>
+                <div className="field">
+                  <label htmlFor="app-portfolio">LinkedIn, GitHub, or portfolio URL</label>
+                  <input
+                    id="app-portfolio"
+                    type="url"
+                    value={app.portfolio}
+                    onChange={updateApp('portfolio')}
+                    placeholder="https://github.com/yourhandle"
+                  />
+                </div>
+              </div>
+
+              <div className="field">
+                <label htmlFor="app-note">What would you like to build with us?</label>
+                <textarea
+                  id="app-note"
+                  rows={5}
+                  value={app.note}
+                  onChange={updateApp('note')}
+                  placeholder="Share links to past work, systems you have shipped, or why this role/internship fits you."
+                  required
+                />
+              </div>
+
+              <div style={{ display: 'flex', gap: 14, flexWrap: 'wrap', alignItems: 'center' }}>
+                <button type="submit" className="btn btn--lg btn--solid">
+                  <span>Submit application</span>
                   <span className="btn__icon">
                     <Icon name="arrowRight" size={17} strokeWidth={2} />
                   </span>
-                </Link>
+                </button>
+                <a
+                  href={`mailto:${brand.email}?subject=${encodeURIComponent(`Career Application — ${app.role}`)}`}
+                  className="btn"
+                >
+                  <span>Email {brand.email} directly</span>
+                  <span className="btn__icon">
+                    <Icon name="mail" size={15} strokeWidth={2} />
+                  </span>
+                </a>
               </div>
-            </div>
+            </form>
           </Reveal>
         </div>
       </section>

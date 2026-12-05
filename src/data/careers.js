@@ -140,6 +140,50 @@ export const roles = [
       'Guide multi-branch and enterprise customers through their first live deployment.',
     skills: ['Onboarding', 'Change management', 'Multi-tenant rollouts'],
   },
+  {
+    id: 'int-1',
+    title: 'Full-Stack Engineering Intern',
+    dept: 'Engineering',
+    type: 'Internship',
+    location: 'Mumbai · Hybrid',
+    level: '6 Months · PPO Track',
+    summary:
+      'Build vertical product modules and shared portal components alongside senior Belqora engineers.',
+    skills: ['React', 'Node.js / TypeScript', 'REST / Postgres'],
+  },
+  {
+    id: 'int-2',
+    title: 'AI & Agent Engineering Intern',
+    dept: 'AI & Research',
+    type: 'Internship',
+    location: 'Mumbai · Hybrid',
+    level: '6 Months · PPO Track',
+    summary:
+      'Work on Belvo Agent workflows, structured extraction pipelines and evaluation harnesses.',
+    skills: ['Python', 'LLM Tool Calling', 'Evals & RAG'],
+  },
+  {
+    id: 'int-3',
+    title: 'Product Design (UI/UX) Intern',
+    dept: 'Design',
+    type: 'Internship',
+    location: 'Mumbai · Hybrid',
+    level: '3–6 Months',
+    summary:
+      'Craft vertical workflows, glassmorphic portal surfaces and reusable design tokens in Figma.',
+    skills: ['Figma', 'Design Systems', 'Prototyping'],
+  },
+  {
+    id: 'int-4',
+    title: 'Growth & Ecosystem Operations Intern',
+    dept: 'Sales & Success',
+    type: 'Internship',
+    location: 'Mumbai · On-site',
+    level: '3–6 Months',
+    summary:
+      'Support vertical market research, product documentation, partner outreach and launch ops.',
+    skills: ['SaaS Ops', 'Market Research', 'Communication'],
+  },
 ];
 
 export const benefits = [

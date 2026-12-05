@@ -7,7 +7,12 @@ import { brand, footerNav } from '../data/site';
 import { Reveal, Magnetic } from './ui';
 
 const socials = [
-  { name: 'LinkedIn', icon: 'linkedin' },
+  {
+    name: 'Belvo Ventures Group on LinkedIn',
+    icon: 'linkedin',
+    href: brand.linkedin,
+    external: true,
+  },
   { name: 'X', icon: 'twitter' },
   { name: 'Instagram', icon: 'instagram' },
   { name: 'GitHub', icon: 'github' },
@@ -34,19 +39,32 @@ export default function Footer() {
               <ParticleLogo height={34} count={640} className="logo__mark" title={brand.name} brightness={0.28} />
               <span className="logo__word">Belqora</span>
             </Link>
+            <a
+              href={brand.linkedin}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="footer__bvg"
+              aria-label="A venture by Belvo Ventures Group (BVG)"
+            >
+              <img src="/images/brand/bvg-logo.jpg" alt="Belvo Ventures Group" className="footer__bvgLogo" />
+              <span>A venture by <strong>Belvo Ventures Group (BVG)</strong></span>
+            </a>
             <p className="footer__tagline grad-text">{brand.tagline}</p>
             <p className="small footer__blurb">
-              {brand.name} is a multi-industry technology ecosystem under {brand.parent} — 101 products
-              across 12 categories, one portal layer and a shared intelligence core.
+              {brand.name} is a multi-industry technology ecosystem under {brand.parent} — 100+ products,
+              15+ categories, 25+ portals and 50+ platforms.
             </p>
             <div className="footer__socials">
               {socials.map((s) => (
                 <a
                   key={s.name}
-                  href="#"
+                  href={s.href || '#'}
+                  target={s.external ? '_blank' : undefined}
+                  rel={s.external ? 'noreferrer noopener' : undefined}
                   className="icon-btn icon-btn--sm"
                   aria-label={s.name}
-                  onClick={(e) => e.preventDefault()}
+                  title={s.name}
+                  onClick={s.external ? undefined : (e) => e.preventDefault()}
                 >
                   <Icon name={s.icon} size={16} />
                 </a>
@@ -102,11 +120,11 @@ export default function Footer() {
             )}
             <div className="footer__meta">
               <span>
-                <Icon name="mapPin" size={14} /> {brand.location}
+                <Icon name="mapPin" size={14} style={{ flexShrink: 0 }} /> {brand.address}
               </span>
-              <span>
-                <Icon name="mail" size={14} /> {brand.email}
-              </span>
+              <a href={`mailto:${brand.email}`} className="footer__mailLink">
+                <Icon name="mail" size={14} style={{ flexShrink: 0 }} /> {brand.email}
+              </a>
             </div>
           </div>
         </div>

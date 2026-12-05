@@ -402,12 +402,12 @@ export default function SceneCanvas({ pathname }) {
       // Responsive placement on narrower viewports
       const narrow = window.innerWidth < 960;
       const scrollScaleBoost = clamp(scrollNorm * 0.16, 0, 0.22);
-      const mScale = (narrow ? current.mark * 0.65 : current.mark) + scrollScaleBoost;
+      const mScale = (narrow ? current.mark * 0.48 : current.mark) + scrollScaleBoost;
       brandMark.group.scale.setScalar(Math.max(mScale, 0.0001));
       brandMark.group.visible = mScale > 0.02;
 
       const baseX = narrow ? 1.85 : current.markX;
-      const baseY = narrow ? 2.55 : current.markY - clamp(scrollNorm * 0.65, 0, 0.9);
+      const baseY = narrow ? 2.95 : current.markY - clamp(scrollNorm * 0.65, 0, 0.9);
       brandMark.group.position.x = lerp(
         brandMark.group.position.x,
         baseX + pointer.x * 0.55,

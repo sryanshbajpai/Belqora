@@ -97,20 +97,42 @@ export default function Home() {
                 exit={{ opacity: 0, y: -14, filter: 'blur(6px)' }}
                 transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
               >
+                <a
+                  href={brand.linkedin}
+                  target="_blank"
+                  rel="noreferrer noopener"
+                  className="bvg-pill"
+                  aria-label="Belqora — a venture by Belvo Ventures Group (BVG)"
+                >
+                  <img
+                    src="/images/brand/bvg-logo.jpg"
+                    alt="Belvo Ventures Group"
+                    className="bvg-pill__logo"
+                  />
+                  <span>
+                    A venture by <strong>Belvo Ventures Group (BVG)</strong>
+                  </span>
+                </a>
                 <span className="hero__eyebrow">{s.eyebrow}</span>
                 <h1 className="hero__title">
                   <span className="hero__line">{s.line1}</span>
                   <span className="hero__line grad-text--hero">{s.line2}</span>
                 </h1>
                 <p className="hero__body">{s.body}</p>
-                <Magnetic className="hero__ctaWrap" strength={0.2}>
-                  <Link to={s.to} className="hero__cta">
-                    <span>{s.cta}</span>
-                    <span className="hero__ctaCircle" aria-hidden="true">
-                      <Icon name="arrowRight" size={16} strokeWidth={2.2} />
-                    </span>
+                <div className="hero__actions">
+                  <Magnetic className="hero__ctaWrap" strength={0.2}>
+                    <Link to={s.to} className="hero__cta">
+                      <span>{s.cta}</span>
+                      <span className="hero__ctaCircle" aria-hidden="true">
+                        <Icon name="arrowRight" size={16} strokeWidth={2.2} />
+                      </span>
+                    </Link>
+                  </Magnetic>
+                  <Link to="/contact" className="hero__contactLink">
+                    <span>Contact Us</span>
+                    <Icon name="arrowRight" size={14} strokeWidth={2} />
                   </Link>
-                </Magnetic>
+                </div>
               </motion.div>
             </AnimatePresence>
           </div>
@@ -204,12 +226,13 @@ export default function Home() {
           <div className="hero__footRight">
             <div className="herostats">
               {[
-                { icon: 'globe', value: '101+', label: 'Products' },
-                { icon: 'layers', value: '26+', label: 'Portals' },
-                { icon: 'leaf', value: 'Carbon', label: 'Neutral Ops' },
+                { icon: 'cube', value: '100+', label: 'Products' },
+                { icon: 'grid', value: '15+', label: 'Categories' },
+                { icon: 'layers', value: '25+', label: 'Portals' },
+                { icon: 'network', value: '50+', label: 'Platforms' },
               ].map((st) => (
                 <div className="herostat" key={st.label}>
-                  <Icon name={st.icon} size={18} strokeWidth={1.5} />
+                  <Icon name={st.icon} size={17} strokeWidth={1.5} />
                   <span className="herostat__value">{st.value}</span>
                   <span className="herostat__label">{st.label}</span>
                 </div>
@@ -279,12 +302,12 @@ export default function Home() {
       {/* ========================================================== STATS */}
       <section className="section section--tight">
         <div className="shell">
-          <div className="statband glass">
+          <div className="statband statband--2col glass">
             {[
-              { value: 101, suffix: '+', label: 'Products', sub: 'Shipped in the catalogue', icon: 'cube', accent: '#4aa3e6' },
-              { value: 12, suffix: '', label: 'Categories', sub: 'Verticals we operate in', icon: 'grid', accent: '#2dd4bf' },
-              { value: 26, suffix: '', label: 'Portals', sub: 'Named in the blueprint', icon: 'layers', accent: '#a78bfa' },
-              { value: 40, suffix: '', label: 'Platforms', sub: 'Ecosystem references', icon: 'network', accent: '#ff9a4d' },
+              { value: '100', suffix: '+', label: 'Products', sub: 'Multi-industry software suite', icon: 'cube', accent: '#4aa3e6' },
+              { value: '15', suffix: '+', label: 'Categories', sub: 'Vertical & core platform layers', icon: 'grid', accent: '#2dd4bf' },
+              { value: '25', suffix: '+', label: 'Portals', sub: 'Dedicated user & admin surfaces', icon: 'layers', accent: '#a78bfa' },
+              { value: '50', suffix: '+', label: 'Platforms', sub: 'Connected ecosystem integrations', icon: 'network', accent: '#ff9a4d' },
             ].map((st, i) => (
               <StatTile key={st.label} {...st} index={i} />
             ))}

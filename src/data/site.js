@@ -5,9 +5,12 @@ export const brand = {
   tagline: 'One Ecosystem. Every Industry. Smarter Operations.',
   industry: 'SaaS, Technology, Artificial Intelligence, Enterprise Software & Digital Innovation',
   location: 'Mumbai, India',
+  address:
+    'Resource Workspace, HMG House, Plot Number 33, MIDC Central Road, Chakala Industrial Area, MIDC, Andheri East, Mumbai, Maharashtra',
   domain: 'belvo.buzz',
-  email: 'hello@belqora.io',
-  press: 'press@belqora.io',
+  email: 'belqora@bvg.com',
+  press: 'belqora@bvg.com',
+  linkedin: 'https://www.linkedin.com/company/belvo.buzz/',
 };
 
 /** Reference-image headline structure: eyebrow / line 1 / gradient line 2 */
@@ -21,10 +24,10 @@ export const heroCopy = {
 };
 
 export const heroStats = [
-  { value: 101, suffix: '+', label: 'Products', sub: 'across 12 categories', icon: 'cube' },
-  { value: 26, suffix: '', label: 'Portals', sub: 'conceptual environments', icon: 'grid' },
-  { value: 20, suffix: '', label: 'Ecosystem Categories', sub: '40 reference platforms', icon: 'network' },
-  { value: 12, suffix: '', label: 'Industries', sub: 'one shared platform', icon: 'globe' },
+  { value: '100+', label: 'Products', sub: 'multi-industry suite', icon: 'cube' },
+  { value: '15+', label: 'Categories', sub: 'vertical & core layers', icon: 'grid' },
+  { value: '25+', label: 'Portals', sub: 'dedicated environments', icon: 'layers' },
+  { value: '50+', label: 'Platforms', sub: 'ecosystem integrations', icon: 'network' },
 ];
 
 export const nav = [
@@ -34,6 +37,7 @@ export const nav = [
   { label: 'Portals', to: '/portals' },
   { label: 'AI & Innovation', to: '/ai-innovation' },
   { label: 'Blog', to: '/blog' },
+  { label: 'Careers', to: '/careers' },
 ];
 
 export const megaMenus = {

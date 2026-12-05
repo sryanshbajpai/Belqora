@@ -137,12 +137,23 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn--lg btn--solid" style={{ alignSelf: 'flex-start' }}>
-                  <span>Send message</span>
-                  <span className="btn__icon">
-                    <Icon name="arrowRight" size={17} strokeWidth={2} />
-                  </span>
-                </button>
+                <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', alignItems: 'center' }}>
+                  <button type="submit" className="btn btn--lg btn--solid">
+                    <span>Send message</span>
+                    <span className="btn__icon">
+                      <Icon name="arrowRight" size={17} strokeWidth={2} />
+                    </span>
+                  </button>
+                  <a
+                    href={`mailto:${brand.email}?subject=${encodeURIComponent(`Enquiry — ${form.interest}`)}&body=${encodeURIComponent(form.message || '')}`}
+                    className="btn"
+                  >
+                    <span>Open in email app</span>
+                    <span className="btn__icon">
+                      <Icon name="mail" size={15} strokeWidth={2} />
+                    </span>
+                  </a>
+                </div>
 
                 <p className="tiny">
                   This is a corporate contact form. No account is created and no subscription
@@ -157,11 +168,11 @@ export default function Contact() {
                 <div className="contactcard">
                   <IconBadge icon="mapPin" accent="#4aa3e6" size={40} />
                   <div>
-                    <p className="contactcard__title">Studio</p>
+                    <p className="contactcard__title">Registered Office &amp; Studio</p>
                     <p className="contactcard__body">
-                      {brand.parent}
+                      {brand.parent} (BVG)
                       <br />
-                      {brand.location}
+                      {brand.address}
                       <br />
                       {brand.domain}
                     </p>
@@ -170,11 +181,33 @@ export default function Contact() {
                 <div className="contactcard">
                   <IconBadge icon="mail" accent="#2dd4bf" size={40} />
                   <div>
-                    <p className="contactcard__title">General</p>
+                    <p className="contactcard__title">Official Email</p>
                     <p className="contactcard__body">
-                      {brand.email}
+                      <a href={`mailto:${brand.email}`} className="link-arrow" style={{ fontSize: '0.88rem' }}>
+                        {brand.email}
+                        <Icon name="arrowUpRight" size={14} strokeWidth={2} />
+                      </a>
                       <br />
-                      <a href={`mailto:${brand.press}`}>{brand.press}</a> — press & media
+                      General enquiries, partnerships &amp; media
+                    </p>
+                  </div>
+                </div>
+                <div className="contactcard">
+                  <IconBadge icon="linkedin" accent="#7dd3fc" size={40} />
+                  <div>
+                    <p className="contactcard__title">Belvo Ventures Group (BVG)</p>
+                    <p className="contactcard__body">
+                      Follow official venture announcements and updates.
+                      <br />
+                      <a
+                        href={brand.linkedin}
+                        target="_blank"
+                        rel="noreferrer noopener"
+                        className="link-arrow"
+                      >
+                        BVG on LinkedIn
+                        <Icon name="arrowUpRight" size={14} strokeWidth={2} />
+                      </a>
                     </p>
                   </div>
                 </div>
